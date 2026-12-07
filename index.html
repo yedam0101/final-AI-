@@ -1,0 +1,2934 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chick and the Duckling</title>
+<style>
+:root {
+    --green:#36865c;
+    --yellow:#ffe28a;
+    --purple:#8050c5;
+    --red:#dc3545;
+    --blue:#2866a5;
+    --ink:#35463b;
+}
+* {box-sizing:border-box}
+body {
+    margin:0;
+    background:#f1f6e9;
+    color:var(--ink);
+    font-family:Arial,"Malgun Gothic",sans-serif;
+}
+header {
+    background:var(--yellow);
+    text-align:center;
+    padding:25px 15px;
+}
+header h1 {
+    font-size:clamp(25px,5vw,42px);
+    margin:10px 0;
+}
+header p {letter-spacing:2px}
+h2 {font-size:29px}
+button {
+    border:0;
+    border-radius:13px;
+    padding:13px 20px;
+    font:inherit;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover {filter:brightness(.95)}
+button:disabled {opacity:.45;cursor:default}
+nav,.controls,.mic-bar {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:14px;
+}
+nav {background:white}
+nav button,.secondary {
+    background:#eaf0e5;
+    color:#52654d;
+}
+nav button.active,.primary {
+    background:var(--green);
+    color:white;
+}
+.listen {background:#deedff;color:var(--blue)}
+.speak {background:var(--yellow);color:#745719}
+.danger {background:#ffe1e1;color:var(--red)}
+main {
+    width:min(1050px,95%);
+    margin:20px auto;
+}
+.panel {
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 6px 25px #00000008;
+}
+.picture {
+    background:#fffdf3;
+    padding:14px;
+    border-radius:20px;
+    margin:15px auto;
+}
+.picture img {
+    max-width:100%;
+    max-height:460px;
+    object-fit:contain;
+    border-radius:12px;
+}
+.word-picture img {max-height:290px}
+.sentence {
+    font-size:clamp(24px,4vw,36px);
+    line-height:1.8;
+    margin:15px 0;
+}
+.word {
+    display:inline-block;
+    font:inherit;
+    padding:0 4px;
+    background:transparent;
+    color:inherit;
+    border-radius:6px;
+}
+.word:hover {background:#edf3e8}
+.ing {color:var(--purple);font-weight:800}
+.correct:not(.ing) {color:var(--green)}
+.wrong {
+    color:var(--red)!important;
+    background:#ffe5e5!important;
+    text-decoration:underline;
+    font-weight:bold;
+}
+.pending {color:#929b93!important}
+.feedback {
+    min-height:40px;
+    font-size:27px;
+    font-weight:bold;
+    margin:15px 0 5px;
+}
+.perfect {color:var(--green)}
+.try-again {color:var(--red)}
+.heard,.hint {
+    color:#758273;
+    font-size:15px;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+}
+.status {
+    min-height:26px;
+    color:var(--blue);
+    font-weight:bold;
+    margin:10px;
+}
+.progress {
+    height:12px;
+    background:#eaf0e5;
+    border-radius:20px;
+    overflow:hidden;
+    margin:18px 0;
+}
+.progress div {
+    background:var(--green);
+    height:100%;
+    transition:width .2s;
+}
+.counter {
+    color:#7d897a;
+    font-size:15px;
+    font-weight:bold;
+}
+.korean {
+    font-size:18px;
+    color:#7b877a;
+    margin-top:5px;
+}
+.vocab-title {
+    font-size:clamp(32px,6vw,52px);
+    font-weight:bold;
+    margin:15px 0 5px;
+}
+.round {
+    background:#fff0bd;
+    color:#88671c;
+    border-radius:30px;
+    display:inline-block;
+    padding:9px 20px;
+    font-weight:bold;
+}
+.formula {
+    font-size:clamp(30px,6vw,50px);
+    color:var(--purple);
+    font-weight:bold;
+    background:#f2eaff;
+    border-radius:20px;
+    padding:25px;
+    margin:20px 0;
+}
+.grammar-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+    margin:20px 0;
+}
+.grammar-card {
+    border:2px solid #e8e0f6;
+    border-radius:20px;
+    padding:15px;
+    background:white;
+}
+.grammar-card img {
+    width:100%;
+    height:200px;
+    object-fit:contain;
+}
+.grammar-card .sentence {font-size:25px}
+.emoji {font-size:80px;padding:20px}
+.mic-bar {background:#edf4e9}
+.shadow-stage {
+    border-radius:20px;
+    padding:20px;
+    margin:15px 0;
+    background:#edf0e9;
+}
+.shadow-stage.listening {
+    background:#deedff;
+    color:var(--blue);
+}
+.shadow-stage.repeating {
+    background:#fff0bb;
+    color:#8a6419;
+}
+.stage-title {font-size:28px;font-weight:bold}
+.countdown {
+    font-size:65px;
+    font-weight:bold;
+    margin:10px;
+}
+.result-card {
+    border:1px solid #dce6d8;
+    padding:18px;
+    margin:15px 0;
+    border-radius:18px;
+}
+.result-card img {
+    max-width:100%;
+    max-height:150px;
+    object-fit:contain;
+}
+.result-card .sentence {font-size:24px}
+.summary {
+    background:#f4f8ee;
+    padding:20px;
+    border-radius:18px;
+    margin:15px 0;
+}
+dialog {
+    width:min(720px,94vw);
+    max-height:90vh;
+    overflow:auto;
+    border:none;
+    border-radius:22px;
+    padding:25px;
+    text-align:center;
+    color:var(--ink);
+}
+dialog::backdrop {background:#0007}
+textarea {
+    width:100%;
+    min-height:350px;
+    padding:12px;
+    line-height:1.7;
+    font-size:15px;
+}
+footer {
+    text-align:center;
+    padding:25px;
+    color:#849181;
+}
+.repeat-button {
+    font-size:22px;
+    padding:18px 32px;
+    min-width:240px;
+}
+@media(max-width:650px) {
+    .grammar-grid {grid-template-columns:1fr}
+    .panel {padding:15px}
+    .picture img {max-height:300px}
+    button {padding:11px 14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div style="font-size:48px">🐥 🦆</div>
+    <h1>The Chick and the Duckling</h1>
+    <p>Listen · Read · Speak · Learn</p>
+</header>
+
+<div class="mic-bar">
+    <button class="speak" onclick="enableMic()">
+        🎤 Enable Microphone
+    </button>
+    <span id="micStatus">마이크를 연결해 주세요.</span>
+    <button class="secondary" onclick="disconnectMic()">
+        Disconnect
+    </button>
+</div>
+
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<footer>
+    <p>Little English Reading Adventure</p>
+    <button class="secondary" onclick="openEditor()">
+        ⚙ 교사용 대본 설정
+    </button>
+</footer>
+
+<dialog id="repairDialog">
+    <h2>Let's try again!</h2>
+    <div id="repairText" class="sentence"></div>
+    <div class="controls">
+        <button class="listen" onclick="listenRepair()">
+            🔊 Listen
+        </button>
+        <button class="speak" onclick="speakRepair()">
+            🎤 Speak
+        </button>
+        <button class="danger" onclick="stopCapture()">
+            ■ Stop
+        </button>
+        <button class="secondary" onclick="closeRepair()">
+            Close
+        </button>
+    </div>
+    <div id="repairFeedback" class="feedback"></div>
+    <div id="repairHeard" class="heard"></div>
+</dialog>
+
+<dialog id="editorDialog">
+    <h2>교사용 대본 설정</h2>
+    <p class="hint">
+        실제 녹음과 대본이 다르면 수정해 주세요.
+        번호와 | 기호는 유지해 주세요.
+    </p>
+    <textarea id="editorText"></textarea>
+    <div class="controls">
+        <button class="primary" onclick="saveEditor()">저장</button>
+        <button class="secondary" onclick="resetEditor()">기본 대본</button>
+        <button class="secondary"
+            onclick="document.getElementById('editorDialog').close()">
+            닫기
+        </button>
+    </div>
+</dialog>
+
+<script>
+"use strict";
+
+/* =====================================
+   1. 파일 경로 및 대본
+===================================== */
+
+const IMG = "assets/images/";
+const AUDIO = "assets/audio/";
+const WAIT_SECONDS = 5;
+
+const DEFAULT_TEXT = {
+    cover: "The Chick and the Duckling.",
+    1: 'A duckling came out of the shell. "I am out!" he said.',
+    2: '"Me too!" said the Chick.',
+    3: '"I am taking a walk," said the Duckling.',
+    4: '"I am digging a hole," said the Duckling.',
+    5: '"I found a worm!" said the Duckling.',
+    6: '"I caught a butterfly!" said the Duckling.',
+    7: '"I am going for a swim," said the Duckling.',
+    8: '"I am swimming," said the Duckling.',
+    9: '"Me too!" cried the Chick.',
+    10: "The Duckling pulled the Chick out.",
+    11: '"I am going for another swim," said the Duckling.',
+    12: '"Not me!" said the Chick.'
+};
+
+const PAGE_AUDIO = [
+    ["cover"],
+    ["1"],
+    ["2"],
+    ["3","2"],
+    ["4"],
+    ["2"],
+    ["5"],
+    ["2"],
+    ["6"],
+    ["2"],
+    ["7"],
+    ["2"],
+    ["8"],
+    ["9"],
+    ["10"],
+    ["11"],
+    ["12"]
+];
+
+const STORAGE_KEY = "chickDucklingFiveSecondV2";
+
+let texts = {...DEFAULT_TEXT};
+
+try {
+    const saved =
+        localStorage.getItem(STORAGE_KEY) ||
+        localStorage.getItem("chickDucklingFiveSecondV1");
+
+    if(saved) {
+        texts = {...DEFAULT_TEXT,...JSON.parse(saved)};
+    }
+
+    // 이전 버전에 저장된 The duckling도 자동 수정
+    texts[1] = texts[1].replace(
+        /^The duckling came out/i,
+        "A duckling came out"
+    );
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(texts)
+    );
+
+} catch(e) {}
+
+const vocabulary = [
+    ["shell","알껍데기","shell.png"],
+    ["take a walk","산책하다","talkawalk.png"],
+    ["dig a hole","구멍을 파다","digahole.jpg"],
+    ["worm","지렁이","worm.png"],
+    ["butterfly","나비","butterfly.png"],
+    ["pull out","끌어내다","pullout.png"]
+];
+
+const examples = [
+    {
+        text:"I'm eating lunch.",
+        korean:"나는 점심을 먹는 중이야.",
+        emoji:"🍽️"
+    },
+    {
+        text:"I'm dancing with Mom.",
+        korean:"나는 엄마와 춤추는 중이야.",
+        emoji:"💃"
+    },
+    {
+        text:"I'm reading a book.",
+        korean:"나는 책을 읽는 중이야.",
+        emoji:"📖"
+    },
+    {
+        text:"I'm playing with my friends.",
+        korean:"나는 친구들과 노는 중이야.",
+        emoji:"🧸"
+    }
+];
+
+const grammarStory = [
+    {
+        file:"3",
+        image:"images_4.jpg",
+        korean:"나는 산책하는 중이야."
+    },
+    {
+        file:"4",
+        image:"images_5.jpg",
+        korean:"나는 구멍을 파는 중이야."
+    },
+    {
+        file:"7",
+        image:"images_11.jpg",
+        korean:"나는 수영하러 가는 중이야."
+    },
+    {
+        file:"8",
+        image:"images_13.jpg",
+        korean:"나는 수영하는 중이야."
+    },
+    {
+        file:"11",
+        image:"images_16.jpg",
+        korean:"나는 다시 수영하러 가는 중이야."
+    }
+];
+
+let pages = [];
+let units = [];
+
+function buildStory() {
+    pages = PAGE_AUDIO.map((files,i)=>({
+        image:`images_${i+1}.jpg`,
+        files
+    }));
+
+    units = [];
+
+    pages.forEach((page,pageIndex)=>{
+        page.files.forEach(file=>{
+            units.push({
+                id:units.length,
+                image:page.image,
+                page:pageIndex,
+                file,
+                text:texts[file]
+            });
+        });
+    });
+}
+
+buildStory();
+
+/* =====================================
+   2. 앱 상태
+===================================== */
+
+const app = document.getElementById("app");
+
+const steps = [
+    "1. Story Time",
+    "2. Listen & Repeat",
+    "3. Vocabulary",
+    "4. I'm ~ing",
+    "5. Shadow Reading"
+];
+
+let step = 0;
+let pageIndex = 0;
+let readIndex = 0;
+let wordIndex = 0;
+let shadowIndex = 0;
+
+let readResults = {};
+let wordResults = {};
+let shadowResults = [];
+
+let storyRunning = false;
+let readingBusy = false;
+let readingPhase = "ready";
+
+let shadowRunning = false;
+let shadowStopping = false;
+let shadowFinished = false;
+let shadowPhase = "ready";
+let shadowCountdown = WAIT_SECONDS;
+let shadowCapture = null;
+let shadowStopPromise = null;
+let shadowAttempt = null;
+
+let generation = 0;
+let currentAudio = null;
+let soundCancel = null;
+let repair = null;
+
+const sleep = ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+function esc(s) {
+    return String(s)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#39;");
+}
+
+function status(message) {
+    const el = document.getElementById("status");
+    if(el) el.textContent = message;
+}
+
+function picture(file,extra="") {
+    return `
+        <div class="picture ${extra}">
+            <img src="${IMG}${esc(file)}"
+                 alt="Learning illustration">
+        </div>
+    `;
+}
+
+function progress(n,total) {
+    return `
+        <div class="progress">
+            <div style="width:${Math.min(100,n/total*100)}%"></div>
+        </div>
+    `;
+}
+
+function render() {
+    document.getElementById("nav").innerHTML =
+        steps.map((name,i)=>`
+            <button class="${step===i?"active":""}"
+                    onclick="goStep(${i})">
+                ${name}
+            </button>
+        `).join("");
+
+    if(step===0) renderStory();
+    if(step===1) renderReading();
+    if(step===2) renderWords();
+    if(step===3) renderGrammar();
+    if(step===4) renderShadow();
+}
+
+async function goStep(i) {
+    if(shadowRunning || shadowStopping) {
+        await stopShadow();
+    }
+
+    stopActivity();
+
+    step = i;
+
+    render();
+    window.scrollTo(0,0);
+
+    // 단어 학습 단계에 들어가면 자동 발음
+    if(step===2) {
+        autoPlayWord();
+    }
+}
+
+/* =====================================
+   3. 오디오 및 AI 음성
+===================================== */
+
+function stopSound() {
+    if(soundCancel) {
+        const cancel = soundCancel;
+        soundCancel = null;
+        cancel();
+    }
+
+    if(currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+    }
+
+    if("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+}
+
+function speakText(text,rate=.88) {
+    stopSound();
+
+    return new Promise(resolve=>{
+        if(!("speechSynthesis" in window)) {
+            status("음성 합성을 지원하지 않는 브라우저입니다.");
+            resolve(false);
+            return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(text);
+
+        utterance.lang = "en-US";
+        utterance.rate = rate;
+
+        const voices = speechSynthesis.getVoices();
+
+        const voice =
+            voices.find(v=>
+                v.lang==="en-US" &&
+                /natural|google/i.test(v.name)
+            ) ||
+            voices.find(v=>v.lang==="en-US");
+
+        if(voice) utterance.voice = voice;
+
+        let done = false;
+        let timer;
+
+        function finish(ok) {
+            if(done) return;
+            done = true;
+
+            clearTimeout(timer);
+            soundCancel = null;
+
+            resolve(ok);
+        }
+
+        soundCancel = ()=>finish(false);
+
+        utterance.onend = ()=>finish(true);
+        utterance.onerror = ()=>finish(false);
+
+        timer = setTimeout(()=>{
+            finish(false);
+            speechSynthesis.cancel();
+        },Math.max(15000,text.length*150));
+
+        speechSynthesis.speak(utterance);
+    });
+}
+
+function playAudio(file,rate=1) {
+    stopSound();
+
+    return new Promise(resolve=>{
+        const audio = new Audio(AUDIO+file+".m4a");
+
+        currentAudio = audio;
+        audio.playbackRate = rate;
+
+        let done = false;
+
+        function finish(ok) {
+            if(done) return;
+            done = true;
+
+            audio.onended = null;
+            audio.onerror = null;
+
+            if(currentAudio===audio) {
+                currentAudio = null;
+            }
+
+            soundCancel = null;
+            resolve(ok);
+        }
+
+        soundCancel = ()=>{
+            audio.pause();
+            finish(false);
+        };
+
+        audio.onended = ()=>finish(true);
+
+        audio.onerror = ()=>{
+            status("오디오 파일을 확인해 주세요: "+file+".m4a");
+            finish(false);
+        };
+
+        audio.play().catch(()=>{
+            status("오디오를 재생하지 못했습니다.");
+            finish(false);
+        });
+    });
+}
+
+function playReadingUnit(unit) {
+
+    // 제목만 AI 음성
+    if(unit.file==="cover") {
+        return speakText(unit.text);
+    }
+
+    // 첫 본문 A duckling부터 직접 녹음한 음성
+    return playAudio(unit.file);
+}
+
+/* =====================================
+   4. 마이크 연결
+===================================== */
+
+const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+let micStream = null;
+let micPromise = null;
+let activeCapture = null;
+
+async function enableMic() {
+    const label = document.getElementById("micStatus");
+
+    if(!Recognition) {
+        label.textContent =
+            "Chrome 또는 음성 인식을 지원하는 브라우저를 사용해 주세요.";
+        return false;
+    }
+
+    if(micStream &&
+       micStream.getAudioTracks().some(t=>t.readyState==="live")) {
+
+        label.textContent = "🟢 Microphone ready";
+        return true;
+    }
+
+    if(micPromise) return micPromise;
+
+    micPromise = (async()=>{
+        try {
+            micStream = await navigator.mediaDevices.getUserMedia({
+                audio:{
+                    echoCancellation:true,
+                    noiseSuppression:true,
+                    autoGainControl:true
+                }
+            });
+
+            label.textContent = "🟢 Microphone ready";
+            label.style.color = "#36865c";
+
+            return true;
+
+        } catch(e) {
+            label.textContent = "마이크 권한을 허용해 주세요.";
+            return false;
+
+        } finally {
+            micPromise = null;
+        }
+    })();
+
+    return micPromise;
+}
+
+async function disconnectMic() {
+    if(shadowRunning || shadowStopping) {
+        await stopShadow();
+    }
+
+    stopActivity();
+
+    if(micStream) {
+        micStream.getTracks().forEach(t=>t.stop());
+        micStream = null;
+    }
+
+    document.getElementById("micStatus").textContent =
+        "Microphone disconnected";
+
+    render();
+}
+
+/* =====================================
+   5. 음성 인식
+===================================== */
+
+function createCapture(options={}) {
+    const session = {
+        recognizer:null,
+        finalParts:[],
+        interim:"",
+        alternatives:[],
+        running:true,
+        stopping:false,
+        started:false,
+        error:"",
+        timer:null,
+        stopTimer:null,
+        restartTimer:null,
+        silenceTimer:null
+    };
+
+    let resolveResult;
+    let resolveReady;
+
+    session.promise = new Promise(resolve=>{
+        resolveResult = resolve;
+    });
+
+    session.ready = new Promise(resolve=>{
+        resolveReady = resolve;
+    });
+
+    function getText() {
+        return [
+            ...session.finalParts,
+            session.interim
+        ].filter(Boolean).join(" ").trim();
+    }
+
+    function finish() {
+        if(!session.running) return;
+
+        session.running = false;
+
+        clearTimeout(session.timer);
+        clearTimeout(session.stopTimer);
+        clearTimeout(session.restartTimer);
+        clearTimeout(session.silenceTimer);
+
+        if(activeCapture===session) {
+            activeCapture = null;
+        }
+
+        resolveReady(false);
+
+        resolveResult({
+            text:getText(),
+            alternatives:session.alternatives,
+            interim:session.interim,
+            error:session.error
+        });
+    }
+
+    function launch() {
+        if(!session.running || session.stopping) return;
+
+        const rec = new Recognition();
+        session.recognizer = rec;
+
+        rec.lang = "en-US";
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 5;
+
+        let finalized = new Set();
+
+        rec.onstart = ()=>{
+            if(!session.running) return;
+
+            session.started = true;
+            resolveReady(true);
+
+            if(options.onReady) {
+                options.onReady();
+            }
+        };
+
+        rec.onresult = event=>{
+            if(!session.running) return;
+
+            let interim = "";
+
+            for(let i=0;i<event.results.length;i++) {
+                const result = event.results[i];
+
+                if(result.isFinal) {
+                    if(finalized.has(i)) continue;
+
+                    finalized.add(i);
+
+                    session.finalParts.push(
+                        result[0].transcript.trim()
+                    );
+
+                    const group = [];
+
+                    for(let j=0;j<result.length;j++) {
+                        group.push(result[j].transcript.trim());
+                    }
+
+                    session.alternatives.push(group);
+
+                } else {
+                    interim += result[0].transcript+" ";
+                }
+            }
+
+            session.interim = interim.trim();
+
+            if(options.onUpdate) {
+                options.onUpdate(getText());
+            }
+
+            // Listen & Repeat에서 발화가 끝나면
+            // 자동으로 결과를 보여줍니다.
+            if(options.autoFinish && getText()) {
+
+                clearTimeout(session.silenceTimer);
+
+                session.silenceTimer = setTimeout(()=>{
+                    session.stop();
+                },options.silenceDelay||2200);
+            }
+        };
+
+        rec.onerror = event=>{
+            if(!session.running) return;
+
+            if(event.error==="no-speech" ||
+               event.error==="aborted") {
+                return;
+            }
+
+            session.error = event.error;
+
+            if([
+                "not-allowed",
+                "service-not-allowed",
+                "audio-capture",
+                "network"
+            ].includes(event.error)) {
+                session.stopping = true;
+                finish();
+            }
+        };
+
+        rec.onend = ()=>{
+            if(!session.running) return;
+
+            if(session.stopping) {
+                finish();
+                return;
+            }
+
+            if(options.keepAlive) {
+
+                if(session.interim) {
+                    session.finalParts.push(session.interim);
+                    session.alternatives.push([session.interim]);
+                    session.interim = "";
+                }
+
+                session.restartTimer = setTimeout(launch,100);
+
+            } else {
+                finish();
+            }
+        };
+
+        try {
+            rec.start();
+        } catch(e) {
+            session.error = "start-failed";
+            finish();
+        }
+    }
+
+    session.stop = ()=>{
+        if(!session.running || session.stopping) {
+            return session.promise;
+        }
+
+        session.stopping = true;
+
+        clearTimeout(session.restartTimer);
+        clearTimeout(session.silenceTimer);
+
+        try {
+            session.recognizer.stop();
+        } catch(e) {
+            finish();
+        }
+
+        if(session.running) {
+            session.stopTimer = setTimeout(()=>{
+                try {
+                    session.recognizer.abort();
+                } catch(e) {}
+
+                finish();
+            },1500);
+        }
+
+        return session.promise;
+    };
+
+    session.abort = ()=>{
+        session.stopping = true;
+
+        try {
+            session.recognizer.abort();
+        } catch(e) {}
+
+        finish();
+    };
+
+    activeCapture = session;
+
+    launch();
+
+    if(options.timeout) {
+        session.timer = setTimeout(
+            ()=>session.stop(),
+            options.timeout
+        );
+    }
+
+    return session;
+}
+
+function stopCapture() {
+    if(activeCapture) {
+        return activeCapture.stop();
+    }
+
+    return Promise.resolve({
+        text:"",
+        alternatives:[],
+        error:""
+    });
+}
+
+async function captureSpeech(text,onUpdate,onReady) {
+    const token = generation;
+
+    stopSound();
+
+    if(activeCapture) {
+        await activeCapture.stop();
+    }
+
+    if(!(await enableMic()) || token!==generation) {
+        return {
+            text:"",
+            alternatives:[],
+            error:"microphone"
+        };
+    }
+
+    const timeout = Math.max(
+        8000,
+        Math.min(25000,tokenize(text).length*1200+5000)
+    );
+
+    const capture = createCapture({
+        timeout,
+        keepAlive:true,
+        autoFinish:true,
+        silenceDelay:2200,
+        onUpdate,
+        onReady
+    });
+
+    return capture.promise;
+}
+
+/* =====================================
+   6. 음성 인식 결과 비교
+===================================== */
+
+function normalize(text) {
+    return String(text)
+        .toLowerCase()
+        .replace(/[’‘]/g,"'")
+        .replace(/\bi'm\b/g,"i am")
+        .replace(/\byou're\b/g,"you are")
+        .replace(/\bwe're\b/g,"we are")
+        .replace(/\bthey're\b/g,"they are")
+        .replace(/\bhe's\b/g,"he is")
+        .replace(/\bshe's\b/g,"she is")
+        .replace(/\bit's\b/g,"it is")
+        .replace(/[^a-z0-9\s]/g," ")
+        .replace(/\s+/g," ")
+        .trim();
+}
+
+function tokenize(text) {
+    const clean = normalize(text);
+    return clean?clean.split(" "):[];
+}
+
+function displayTokens(text) {
+    return String(text).trim().split(/\s+/).filter(Boolean);
+}
+
+function equivalent(a,b) {
+    if(a===b) return true;
+
+    const pairs = [
+        ["too","two"],
+        ["to","two"],
+        ["to","too"],
+        ["for","four"],
+        ["a","uh"],
+        ["a","ah"]
+    ];
+
+    return pairs.some(([x,y])=>
+        (a===x && b===y) ||
+        (a===y && b===x)
+    );
+}
+
+function alignWords(expected,heard) {
+    const n = expected.length;
+    const m = heard.length;
+
+    const dp = Array.from(
+        {length:n+1},
+        ()=>Array(m+1).fill(0)
+    );
+
+    for(let i=0;i<=n;i++) dp[i][0]=i;
+    for(let j=0;j<=m;j++) dp[0][j]=j;
+
+    for(let i=1;i<=n;i++) {
+        for(let j=1;j<=m;j++) {
+            const cost = equivalent(
+                expected[i-1],heard[j-1]
+            )?0:1;
+
+            dp[i][j] = Math.min(
+                dp[i-1][j]+1,
+                dp[i][j-1]+1,
+                dp[i-1][j-1]+cost
+            );
+        }
+    }
+
+    const states = Array(n).fill("wrong");
+
+    let i=n;
+    let j=m;
+
+    while(i>0 || j>0) {
+        if(
+            i>0 && j>0 &&
+            equivalent(expected[i-1],heard[j-1]) &&
+            dp[i][j]===dp[i-1][j-1]
+        ) {
+            states[i-1]="correct";
+            i--;
+            j--;
+
+        } else if(
+            i>0 && j>0 &&
+            dp[i][j]===dp[i-1][j-1]+1
+        ) {
+            i--;
+            j--;
+
+        } else if(
+            j>0 &&
+            dp[i][j]===dp[i][j-1]+1
+        ) {
+            j--;
+
+        } else {
+            i--;
+        }
+    }
+
+    return {
+        states,
+        distance:dp[n][m],
+        correct:states.filter(s=>s==="correct").length
+    };
+}
+
+function getCandidates(result) {
+    const candidates = [result.text||""];
+
+    let combined = [""];
+
+    for(const group of result.alternatives||[]) {
+        const next = [];
+
+        for(const prefix of combined) {
+            for(const alternative of group.slice(0,3)) {
+                next.push((prefix+" "+alternative).trim());
+            }
+        }
+
+        combined = next.slice(0,40);
+    }
+
+    if(result.interim) {
+        combined = combined.map(
+            s=>(s+" "+result.interim).trim()
+        );
+    }
+
+    candidates.push(...combined);
+
+    return [...new Set(candidates.filter(Boolean))];
+}
+
+function evaluate(text,result,partial=false) {
+    const expected = tokenize(text);
+    const candidates = getCandidates(result);
+
+    if(!candidates.length) {
+        return {
+            states:expected.map(()=>"pending"),
+            heard:"",
+            perfect:false,
+            empty:true,
+            partial,
+            score:0,
+            error:result.error||""
+        };
+    }
+
+    let best = null;
+
+    candidates.forEach(candidate=>{
+        const heard = tokenize(candidate);
+
+        const target = partial
+            ?expected.slice(0,Math.min(expected.length,heard.length))
+            :expected;
+
+        const alignment = alignWords(target,heard);
+
+        const quality =
+            alignment.correct*2-alignment.distance;
+
+        if(!best || quality>best.quality) {
+            best = {
+                ...alignment,
+                quality,
+                heard:candidate,
+                targetLength:target.length
+            };
+        }
+    });
+
+    const states = [...best.states];
+
+    while(states.length<expected.length) {
+        states.push("pending");
+    }
+
+    return {
+        states,
+        heard:best.heard,
+        perfect:
+            best.distance===0 &&
+            best.targetLength===expected.length,
+        empty:false,
+        partial:states.includes("pending"),
+        score:best.targetLength
+            ?Math.round(best.correct/best.targetLength*100)
+            :0,
+        error:result.error||""
+    };
+}
+
+function grammarIndices(tokens) {
+    const normalized = tokens.map(t=>
+        t.toLowerCase()
+         .replace(/[“”",.!?]/g,"")
+         .replace(/’/g,"'")
+    );
+
+    const marked = new Set();
+
+    for(let i=0;i<normalized.length;i++) {
+        if(
+            normalized[i]==="i" &&
+            normalized[i+1]==="am" &&
+            /ing$/.test(normalized[i+2]||"")
+        ) {
+            marked.add(i);
+            marked.add(i+1);
+            marked.add(i+2);
+        }
+
+        if(
+            normalized[i]==="i'm" &&
+            /ing$/.test(normalized[i+1]||"")
+        ) {
+            marked.add(i);
+            marked.add(i+1);
+        }
+    }
+
+    return marked;
+}
+
+function sentenceHTML(text,result,type,id,clickable=true) {
+    const tokens = displayTokens(text);
+    const grammar = grammarIndices(tokens);
+
+    let offset = 0;
+
+    return tokens.map((token,i)=>{
+        const length = tokenize(token).length;
+        const classes = ["word"];
+
+        if(grammar.has(i)) {
+            classes.push("ing");
+        }
+
+        if(result && length) {
+            const states = result.states.slice(
+                offset,offset+length
+            );
+
+            if(states.includes("wrong")) {
+                classes.push("wrong");
+
+            } else if(states.includes("pending")) {
+                classes.push("pending");
+
+            } else if(states.length &&
+                      states.every(s=>s==="correct")) {
+                classes.push("correct");
+            }
+        }
+
+        offset += length;
+
+        if(!clickable) {
+            return `<span class="${classes.join(" ")}">
+                ${esc(token)}
+            </span>`;
+        }
+
+        return `
+            <button class="${classes.join(" ")}"
+                onclick="openRepair('${type}',${id},${i})"
+                title="Click to listen and practice">
+                ${esc(token)}
+            </button>
+        `;
+    }).join(" ");
+}
+
+function feedbackHTML(result) {
+    if(!result) return "";
+
+    if(result.empty) {
+        return `
+            <div class="feedback try-again">
+                Let's try again!
+            </div>
+            <div class="hint">
+                음성이 충분히 인식되지 않았어요.
+                다시 말해 보세요.
+            </div>
+        `;
+    }
+
+    return `
+        <div class="feedback
+            ${result.perfect?"perfect":"try-again"}">
+            ${result.perfect?"🌟 Perfect!":"Try again!"}
+        </div>
+        <div class="heard">
+            I heard: ${esc(result.heard)}
+        </div>
+        <div class="hint">
+            ${result.perfect
+                ?"Great job!"
+                :"빨간 단어를 눌러 다시 듣고 말해 보세요."}
+            ${result.partial
+                ?" 회색 단어는 아직 평가하지 않은 부분입니다."
+                :""}
+        </div>
+    `;
+}
+
+/* =====================================
+   7. Story Time
+===================================== */
+
+function renderStory() {
+    const page = pages[pageIndex];
+
+    const text = page.files.map(f=>texts[f]).join(" ");
+
+    app.innerHTML = `
+        <section class="panel">
+            <h2>📖 Story Time</h2>
+            <p class="hint">
+                Listen to the story.
+                그림을 보며 동화를 들어요.
+            </p>
+            <div class="counter">
+                Page ${pageIndex+1} / ${pages.length}
+            </div>
+            ${progress(pageIndex+1,pages.length)}
+            ${picture(page.image)}
+            <div class="sentence">
+                ${sentenceHTML(text,null,"",0,false)}
+            </div>
+            <div id="status" class="status">
+                ${storyRunning?"Listening...":""}
+            </div>
+            <div class="controls">
+                <button class="secondary"
+                    onclick="moveStory(-1)"
+                    ${pageIndex===0?"disabled":""}>
+                    ◀ Previous
+                </button>
+                <button class="listen" onclick="listenPage()">
+                    🔊 Listen
+                </button>
+                <button class="primary" onclick="startStory()">
+                    ▶ Play All
+                </button>
+                <button class="danger"
+                    onclick="stopActivity();render()">
+                    ■ Stop
+                </button>
+                <button class="secondary" onclick="moveStory(1)">
+                    Next ▶
+                </button>
+            </div>
+            <button class="primary" onclick="goStep(1)">
+                Listen & Repeat →
+            </button>
+        </section>
+    `;
+}
+
+async function listenPage() {
+    stopActivity();
+
+    const token = generation;
+    const page = pages[pageIndex];
+
+    status("Listening...");
+
+    for(const file of page.files) {
+        if(token!==generation) return;
+
+        const ok = await playAudio(file);
+
+        if(!ok || token!==generation) return;
+    }
+
+    status("Great listening!");
+}
+
+async function startStory() {
+    stopActivity();
+
+    const token = generation;
+
+    storyRunning = true;
+
+    for(let i=0;i<pages.length;i++) {
+        if(token!==generation) return;
+
+        pageIndex = i;
+        renderStory();
+
+        for(const file of pages[i].files) {
+            if(token!==generation) return;
+
+            const ok = await playAudio(file);
+
+            if(!ok) {
+                storyRunning = false;
+                return;
+            }
+        }
+
+        await sleep(250);
+    }
+
+    if(token!==generation) return;
+
+    storyRunning = false;
+    renderStory();
+    status("🌟 Story finished!");
+}
+
+function moveStory(direction) {
+    stopActivity();
+
+    pageIndex = Math.max(
+        0,Math.min(pages.length-1,pageIndex+direction)
+    );
+
+    renderStory();
+}
+
+/* =====================================
+   8. Listen & Repeat
+
+   수정사항:
+   Listen / Speak 버튼 제거
+   Listen & Repeat 버튼 하나로 통합
+
+   버튼 클릭
+   → 녹음 재생
+   → 자동 마이크 시작
+   → 따라 읽기
+   → 자동 피드백
+===================================== */
+
+function renderReading() {
+    const unit = units[readIndex];
+    const result = readResults[readIndex];
+
+    let buttonLabel = "🎧 Listen & Repeat";
+
+    if(readingPhase==="listening") {
+        buttonLabel = "🔊 Listening...";
+    }
+
+    if(readingPhase==="preparing") {
+        buttonLabel = "🎤 Get ready!";
+    }
+
+    if(readingPhase==="speaking") {
+        buttonLabel = "🎤 Your turn!";
+    }
+
+    app.innerHTML = `
+        <section class="panel">
+            <h2>🎧 Listen & Repeat</h2>
+            <p class="hint">
+                Listen first. Then say the sentence.<br>
+                버튼을 누르고 잘 들은 뒤 따라 읽어요.
+            </p>
+            <div class="counter">
+                Reading ${readIndex+1} / ${units.length}
+            </div>
+            ${progress(readIndex+1,units.length)}
+            ${picture(unit.image)}
+            <div class="sentence">
+                ${sentenceHTML(
+                    unit.text,
+                    result,
+                    "read",
+                    readIndex,
+                    !readingBusy
+                )}
+            </div>
+            <div id="status" class="status"></div>
+
+            <div class="controls">
+                <button
+                    id="repeatButton"
+                    class="primary repeat-button"
+                    onclick="listenAndRepeat()"
+                    ${readingBusy?"disabled":""}>
+                    ${buttonLabel}
+                </button>
+
+                ${readingBusy?`
+                    <button class="danger"
+                        onclick="stopReading()">
+                        ■ Stop
+                    </button>
+                `:""}
+            </div>
+
+            <div id="liveHeard" class="heard"></div>
+
+            ${readingBusy?"":feedbackHTML(result)}
+
+            <div class="controls">
+                <button class="secondary"
+                    onclick="moveReading(-1)"
+                    ${readIndex===0?"disabled":""}>
+                    ◀ Previous
+                </button>
+
+                <button class="primary"
+                    onclick="moveReading(1)">
+                    ${readIndex===units.length-1
+                        ?"Vocabulary →":"Next ▶"}
+                </button>
+            </div>
+        </section>
+    `;
+}
+
+async function listenAndRepeat() {
+    if(readingBusy) return;
+
+    stopActivity();
+
+    const token = generation;
+    const index = readIndex;
+    const unit = units[index];
+
+    readingBusy = true;
+    readingPhase = "preparing";
+
+    renderReading();
+    status("Preparing microphone...");
+
+    const micOK = await enableMic();
+
+    if(token!==generation || step!==1) return;
+
+    if(!micOK) {
+        readingBusy = false;
+        readingPhase = "ready";
+        renderReading();
+        status("마이크 권한을 확인해 주세요.");
+        return;
+    }
+
+    // 1. 녹음 듣기
+
+    readingPhase = "listening";
+    renderReading();
+
+    status("Listen carefully...");
+
+    const ok = await playReadingUnit(unit);
+
+    if(token!==generation || step!==1) return;
+
+    if(!ok) {
+        readingBusy = false;
+        readingPhase = "ready";
+        renderReading();
+        status("오디오 재생을 확인해 주세요.");
+        return;
+    }
+
+    // 2. 녹음이 끝나면 자동으로 마이크 준비
+
+    await sleep(250);
+
+    if(token!==generation) return;
+
+    readingPhase = "preparing";
+    renderReading();
+    status("Get ready!");
+
+    // 3. 자동 음성 인식
+
+    const result = await captureSpeech(
+        unit.text,
+
+        heard=>{
+            const el = document.getElementById("liveHeard");
+
+            if(el && token===generation) {
+                el.textContent = "Listening: "+heard;
+            }
+        },
+
+        ()=>{
+            if(token!==generation) return;
+
+            readingPhase = "speaking";
+
+            const button =
+                document.getElementById("repeatButton");
+
+            if(button) {
+                button.textContent = "🎤 Your turn!";
+            }
+
+            status("🎤 Now repeat the sentence!");
+        }
+    );
+
+    if(token!==generation || step!==1) return;
+
+    // 4. 자동 피드백
+
+    readResults[index] = evaluate(unit.text,result);
+
+    readingBusy = false;
+    readingPhase = "ready";
+
+    renderReading();
+}
+
+function stopReading() {
+    if(activeCapture) {
+        stopCapture();
+    } else {
+        stopActivity();
+        renderReading();
+    }
+}
+
+function moveReading(direction) {
+    stopActivity();
+
+    if(direction>0 && readIndex===units.length-1) {
+        goStep(2);
+        return;
+    }
+
+    readIndex = Math.max(
+        0,Math.min(units.length-1,readIndex+direction)
+    );
+
+    renderReading();
+}
+
+/* =====================================
+   9. Vocabulary
+
+   수정사항:
+   단어가 화면에 나오면 자동으로 발음
+   6개 단어 × 3회 반복
+
+   첫 단어, Next, Previous 모두 자동 재생
+===================================== */
+
+function renderWords() {
+    const word = vocabulary[wordIndex%6];
+    const round = Math.floor(wordIndex/6)+1;
+    const result = wordResults[wordIndex];
+
+    app.innerHTML = `
+        <section class="panel">
+            <h2>🌱 Vocabulary Time</h2>
+            <div class="round">Round ${round} / 3</div>
+            <p class="counter">
+                Word ${wordIndex%6+1} / 6
+                · Total ${wordIndex+1} / 18
+            </p>
+            ${progress(wordIndex+1,18)}
+            ${picture(word[2],"word-picture")}
+
+            <div class="vocab-title">
+                ${sentenceHTML(
+                    word[0],
+                    result,
+                    "word",
+                    wordIndex
+                )}
+            </div>
+
+            <div class="korean">${esc(word[1])}</div>
+
+            <div id="status" class="status"></div>
+
+            <div class="controls">
+                <button class="listen" onclick="listenWord()">
+                    🔊 Listen Again
+                </button>
+                <button class="speak" onclick="speakWord()">
+                    🎤 Speak
+                </button>
+                <button class="danger" onclick="stopCapture()">
+                    ■ Stop
+                </button>
+            </div>
+
+            <div id="liveHeard" class="heard"></div>
+
+            ${feedbackHTML(result)}
+
+            <div class="controls">
+                <button class="secondary"
+                    onclick="moveWord(-1)"
+                    ${wordIndex===0?"disabled":""}>
+                    ◀ Previous
+                </button>
+
+                <button class="primary" onclick="moveWord(1)">
+                    ${wordIndex===17?"Grammar Time →":"Next ▶"}
+                </button>
+            </div>
+        </section>
+    `;
+}
+
+// 단어 자동 발음
+
+async function autoPlayWord() {
+    if(step!==2) return;
+
+    const token = generation;
+    const index = wordIndex;
+    const text = vocabulary[index%6][0];
+
+    status("🔊 Listen carefully...");
+
+    const ok = await speakText(text,.8);
+
+    if(
+        token!==generation ||
+        step!==2 ||
+        index!==wordIndex
+    ) return;
+
+    if(ok) {
+        status("Now say the word!");
+    } else {
+        status("Listen Again 버튼을 눌러 주세요.");
+    }
+}
+
+// 다시 듣기
+
+async function listenWord() {
+    stopActivity();
+
+    await autoPlayWord();
+}
+
+async function speakWord() {
+    stopActivity();
+
+    const token = generation;
+    const index = wordIndex;
+    const text = vocabulary[index%6][0];
+
+    status("Preparing microphone...");
+
+    const result = await captureSpeech(
+        text,
+
+        heard=>{
+            const el = document.getElementById("liveHeard");
+
+            if(el && token===generation) {
+                el.textContent = "Listening: "+heard;
+            }
+        },
+
+        ()=>{
+            if(token===generation) {
+                status("🎤 Say the word!");
+            }
+        }
+    );
+
+    if(token!==generation || step!==2) return;
+
+    wordResults[index] = evaluate(text,result);
+
+    // 피드백을 표시할 때는 자동 발음하지 않음
+    renderWords();
+}
+
+function moveWord(direction) {
+    stopActivity();
+
+    if(direction>0 && wordIndex===17) {
+        goStep(3);
+        return;
+    }
+
+    wordIndex = Math.max(
+        0,Math.min(17,wordIndex+direction)
+    );
+
+    renderWords();
+
+    // 새 단어가 나타나는 즉시 발음
+    autoPlayWord();
+}
+
+/* =====================================
+   10. Grammar Time
+===================================== */
+
+function grammarText(item) {
+    const match = texts[item.file].match(
+        /\bI(?:\s+am|['’]m)\s+[a-z]+ing\b[^,".!?]*/i
+    );
+
+    return match
+        ?match[0].replace(/^I am/i,"I'm")+"."
+        :texts[item.file];
+}
+
+function renderGrammar() {
+    app.innerHTML = `
+        <section class="panel">
+            <h2>✨ Grammar Time</h2>
+
+            <div class="formula">
+                I'm + verb-ing
+            </div>
+
+            <h3>현재진행형</h3>
+
+            <p style="font-size:23px">
+                나는 지금 ~을 하는 중이야.
+            </p>
+
+            <p class="hint">
+                I'm은 I am을 줄인 말이에요.<br>
+                지금 하고 있는 행동을 말할 때 사용해요.
+            </p>
+
+            <div class="controls">
+                <button class="listen"
+                    onclick="speakText('I am. I\\'m. I\\'m swimming.')">
+                    🔊 I am = I'm
+                </button>
+            </div>
+
+            <h2>From the Story</h2>
+
+            <div class="grammar-grid">
+                ${grammarStory.map((item,i)=>`
+                    <article class="grammar-card">
+                        <img src="${IMG}${item.image}"
+                             alt="Story illustration">
+
+                        <div class="sentence">
+                            ${sentenceHTML(
+                                grammarText(item),
+                                null,"grammar",i
+                            )}
+                        </div>
+
+                        <div class="korean">
+                            ${esc(item.korean)}
+                        </div>
+
+                        <div class="controls">
+                            <button class="listen"
+                                onclick="listenGrammar(${i})">
+                                🔊 Listen
+                            </button>
+
+                            <button class="speak"
+                                onclick="openRepair('grammar',${i},-1)">
+                                🎤 Speak
+                            </button>
+                        </div>
+                    </article>
+                `).join("")}
+            </div>
+
+            <h2>Let's Make New Sentences!</h2>
+
+            <div class="grammar-grid">
+                ${examples.map((item,i)=>`
+                    <article class="grammar-card">
+
+                        <div class="emoji">${item.emoji}</div>
+
+                        <div class="sentence">
+                            ${sentenceHTML(
+                                item.text,null,"example",i
+                            )}
+                        </div>
+
+                        <div class="korean">
+                            ${esc(item.korean)}
+                        </div>
+
+                        <div class="controls">
+                            <button class="listen"
+                                onclick="listenExample(${i})">
+                                🔊 Listen
+                            </button>
+
+                            <button class="speak"
+                                onclick="openRepair('example',${i},-1)">
+                                🎤 Speak
+                            </button>
+                        </div>
+                    </article>
+                `).join("")}
+            </div>
+
+            <button class="primary" onclick="goStep(4)">
+                Shadow Reading →
+            </button>
+        </section>
+    `;
+}
+
+function listenGrammar(i) {
+    return speakText(grammarText(grammarStory[i]));
+}
+
+function listenExample(i) {
+    return speakText(examples[i].text);
+}
+
+/* =====================================
+   11. Shadow Reading
+
+   녹음 재생
+   → 5초 따라 읽기
+   → 다음 녹음 자동 재생
+   → 마지막 전체 피드백
+===================================== */
+
+function renderShadow() {
+    if(shadowFinished && !shadowRunning) {
+        renderShadowResults();
+        return;
+    }
+
+    const unit = units[shadowIndex];
+
+    let stageHTML = `
+        <div class="stage-title">
+            Ready to read?
+        </div>
+        <p>Listen → Repeat → Next</p>
+    `;
+
+    if(shadowPhase==="listening") {
+        stageHTML = `
+            <div class="stage-title">
+                🔊 Listen carefully!
+            </div>
+            <p>선생님의 목소리를 들어요.</p>
+        `;
+    }
+
+    if(shadowPhase==="preparing") {
+        stageHTML = `
+            <div class="stage-title">
+                🎤 Get ready!
+            </div>
+            <p>마이크를 준비하고 있어요.</p>
+        `;
+    }
+
+    if(shadowPhase==="repeating") {
+        stageHTML = `
+            <div class="stage-title">
+                🎤 Your turn!
+            </div>
+
+            <div id="countdown" class="countdown">
+                ${shadowCountdown}
+            </div>
+
+            <p>5초 동안 따라 읽어 보세요.</p>
+        `;
+    }
+
+    if(shadowPhase==="saving") {
+        stageHTML = `
+            <div class="stage-title">
+                Great job!
+            </div>
+            <p>다음 문장을 준비하고 있어요.</p>
+        `;
+    }
+
+    app.innerHTML = `
+        <section class="panel">
+            <h2>🎧 Shadow Reading</h2>
+
+            <p class="hint">
+                Listen and repeat the whole story.<br>
+                듣고 5초 동안 따라 읽어요.
+                다음 문장으로 자동으로 넘어갑니다.
+            </p>
+
+            <div class="counter">
+                Page ${unit.page+1} / ${pages.length}
+                · Reading ${shadowIndex+1} / ${units.length}
+            </div>
+
+            ${progress(shadowIndex+1,units.length)}
+
+            ${picture(unit.image)}
+
+            <div class="sentence">
+                ${sentenceHTML(
+                    unit.text,null,"shadow",
+                    shadowIndex,!shadowRunning
+                )}
+            </div>
+
+            <div class="shadow-stage ${shadowPhase}">
+                ${stageHTML}
+            </div>
+
+            <div id="status" class="status"></div>
+            <div id="shadowLive" class="heard"></div>
+
+            <div class="controls">
+                <button class="primary"
+                    onclick="startShadow()"
+                    ${shadowRunning||shadowStopping?"disabled":""}>
+                    ▶ Start Reading
+                </button>
+
+                <button class="danger"
+                    onclick="stopShadow()"
+                    ${!shadowRunning||shadowStopping?"disabled":""}>
+                    ■ Stop & Feedback
+                </button>
+            </div>
+
+            <p class="hint">
+                중간에 Stop을 눌러도 지금까지 연습한 부분의
+                피드백을 확인할 수 있어요.
+            </p>
+        </section>
+    `;
+}
+
+function isShadowActive(token) {
+    return token===generation &&
+           shadowRunning &&
+           !shadowStopping;
+}
+
+function saveShadowResult(index,captured,partial=false) {
+    const unit = units[index];
+
+    const result = evaluate(
+        unit.text,
+        captured,
+        partial
+    );
+
+    const existing = shadowResults.findIndex(
+        item=>item.unit.id===unit.id
+    );
+
+    const entry = {
+        unit,
+        result
+    };
+
+    if(existing>=0) {
+        shadowResults[existing]=entry;
+    } else {
+        shadowResults.push(entry);
+    }
+
+    shadowResults.sort((a,b)=>a.unit.id-b.unit.id);
+}
+
+async function startShadow() {
+    if(shadowRunning || shadowStopping) return;
+
+    stopActivity();
+
+    const token = generation;
+
+    shadowRunning = true;
+    shadowFinished = false;
+    shadowResults = [];
+    shadowIndex = 0;
+    shadowPhase = "preparing";
+    shadowCountdown = WAIT_SECONDS;
+    shadowAttempt = null;
+    shadowCapture = null;
+
+    renderShadow();
+
+    if(!(await enableMic())) {
+        if(token!==generation) return;
+
+        shadowRunning = false;
+        shadowPhase = "ready";
+
+        renderShadow();
+        status("마이크를 연결해 주세요.");
+        return;
+    }
+
+    if(!isShadowActive(token)) return;
+
+    for(let i=0;i<units.length;i++) {
+
+        if(!isShadowActive(token)) return;
+
+        shadowIndex = i;
+        shadowAttempt = null;
+
+        const unit = units[i];
+
+        // A. 녹음 듣기
+
+        shadowPhase = "listening";
+        shadowCountdown = WAIT_SECONDS;
+
+        renderShadow();
+
+        const audioOK = await playAudio(unit.file);
+
+        if(!isShadowActive(token)) return;
+
+        if(!audioOK) {
+            await stopShadow();
+            return;
+        }
+
+        // B. 마이크 준비
+
+        shadowPhase = "preparing";
+
+        renderShadow();
+
+        const capture = createCapture({
+            keepAlive:true,
+            autoFinish:false,
+
+            onUpdate:heard=>{
+                if(!isShadowActive(token)) return;
+
+                const el =
+                    document.getElementById("shadowLive");
+
+                if(el) {
+                    el.textContent = "I hear: "+heard;
+                }
+            }
+        });
+
+        shadowCapture = capture;
+
+        shadowAttempt = {
+            index:i,
+            capture,
+            started:false,
+            complete:false
+        };
+
+        const ready = await Promise.race([
+            capture.ready,
+            sleep(5000).then(()=>false)
+        ]);
+
+        if(!isShadowActive(token)) return;
+
+        if(!ready || !capture.running) {
+            capture.abort();
+            shadowCapture = null;
+            shadowAttempt = null;
+
+            await stopShadow();
+            return;
+        }
+
+        // C. 5초 동안 따라 읽기
+
+        shadowAttempt.started = true;
+        shadowPhase = "repeating";
+        shadowCountdown = WAIT_SECONDS;
+
+        renderShadow();
+
+        const deadline =
+            performance.now()+WAIT_SECONDS*1000;
+
+        while(performance.now()<deadline) {
+
+            if(!isShadowActive(token)) return;
+
+            if(!capture.running) break;
+
+            shadowCountdown = Math.max(
+                0,
+                Math.ceil(
+                    (deadline-performance.now())/1000
+                )
+            );
+
+            const countdown =
+                document.getElementById("countdown");
+
+            if(countdown) {
+                countdown.textContent = shadowCountdown;
+            }
+
+            await sleep(50);
+        }
+
+        if(!isShadowActive(token)) return;
+
+        shadowAttempt.complete =
+            performance.now()>=deadline;
+
+        const countdown =
+            document.getElementById("countdown");
+
+        if(countdown) countdown.textContent = "0";
+
+        // D. 결과 저장 후 다음 문장
+
+        shadowPhase = "saving";
+
+        renderShadow();
+
+        const captured = await capture.stop();
+
+        if(!isShadowActive(token)) return;
+
+        saveShadowResult(
+            i,
+            captured,
+            !shadowAttempt.complete
+        );
+
+        shadowCapture = null;
+        shadowAttempt = null;
+
+        if(captured.error) {
+            await stopShadow();
+            return;
+        }
+
+        await sleep(150);
+    }
+
+    if(isShadowActive(token)) {
+        await stopShadow();
+    }
+}
+
+/* =====================================
+   12. Shadow Reading 중간 Stop
+===================================== */
+
+function stopShadow() {
+    if(shadowStopPromise) {
+        return shadowStopPromise;
+    }
+
+    if(!shadowRunning) {
+        return Promise.resolve();
+    }
+
+    shadowStopping = true;
+
+    generation++;
+
+    stopSound();
+
+    status("Preparing your feedback...");
+
+    shadowStopPromise = (async()=>{
+
+        const attempt = shadowAttempt;
+
+        if(attempt && attempt.capture) {
+
+            const captured =
+                await attempt.capture.stop();
+
+            if(attempt.started) {
+
+                // 중간에 멈춘 문장은
+                // 인식된 분량까지만 평가
+
+                saveShadowResult(
+                    attempt.index,
+                    captured,
+                    !attempt.complete
+                );
+            }
+        }
+
+        shadowCapture = null;
+        shadowAttempt = null;
+
+        shadowRunning = false;
+        shadowStopping = false;
+        shadowFinished = true;
+        shadowPhase = "ready";
+
+        if(step===4) {
+            renderShadowResults();
+        }
+
+    })().finally(()=>{
+        shadowStopPromise = null;
+    });
+
+    return shadowStopPromise;
+}
+
+/* =====================================
+   13. Shadow Reading 전체 피드백
+===================================== */
+
+function renderShadowResults() {
+    let totalCorrect = 0;
+    let totalWrong = 0;
+
+    shadowResults.forEach(item=>{
+        totalCorrect += item.result.states.filter(
+            s=>s==="correct"
+        ).length;
+
+        totalWrong += item.result.states.filter(
+            s=>s==="wrong"
+        ).length;
+    });
+
+    const evaluated = totalCorrect+totalWrong;
+
+    const score = evaluated
+        ?Math.round(totalCorrect/evaluated*100)
+        :0;
+
+    app.innerHTML = `
+        <section class="panel">
+
+            <h2>🌟 Shadow Reading Feedback</h2>
+
+            <div class="summary">
+                <h2>Great effort!</h2>
+
+                <p>
+                    연습한 구간:
+                    ${shadowResults.length} / ${units.length}
+                </p>
+
+                <p>인식된 단어 일치율</p>
+
+                <div style="
+                    font-size:48px;
+                    color:var(--green);
+                    font-weight:bold">
+                    ${evaluated?score+"%":"—"}
+                </div>
+
+                <p>
+                    Correct: ${totalCorrect}
+                    · Try again: ${totalWrong}
+                </p>
+
+                <p class="hint">
+                    빨간색은 다시 연습할 단어예요.<br>
+                    회색은 아직 평가하지 않은 단어예요.
+                </p>
+            </div>
+
+            ${shadowResults.length===0?`
+                <p class="hint">
+                    아직 따라 읽은 구간이 없습니다.
+                    다시 시작해 보세요.
+                </p>
+            `:""}
+
+            ${shadowResults.map((item,i)=>`
+                <article class="result-card">
+
+                    <div class="counter">
+                        Page ${item.unit.page+1}
+                    </div>
+
+                    <img src="${IMG}${item.unit.image}"
+                         alt="Story illustration">
+
+                    <div class="sentence">
+                        ${sentenceHTML(
+                            item.unit.text,
+                            item.result,
+                            "shadowResult",i
+                        )}
+                    </div>
+
+                    ${feedbackHTML(item.result)}
+
+                    <div class="controls">
+                        <button class="listen"
+                            onclick="listenShadowResult(${i})">
+                            🔊 Listen
+                        </button>
+
+                        <button class="speak"
+                            onclick="openRepair('shadowResult',${i},-1)">
+                            🎤 Practice Sentence
+                        </button>
+                    </div>
+                </article>
+            `).join("")}
+
+            <div class="controls">
+                <button class="primary" onclick="restartShadow()">
+                    ↻ Shadow Again
+                </button>
+
+                <button class="secondary" onclick="goStep(0)">
+                    Back to Story
+                </button>
+            </div>
+        </section>
+    `;
+}
+
+function listenShadowResult(i) {
+    return playAudio(shadowResults[i].unit.file);
+}
+
+function restartShadow() {
+    stopActivity();
+
+    shadowFinished = false;
+    shadowResults = [];
+    shadowIndex = 0;
+    shadowPhase = "ready";
+    shadowCountdown = WAIT_SECONDS;
+
+    renderShadow();
+}
+
+/* =====================================
+   14. 단어 및 문장 다시 연습
+===================================== */
+
+function getRepairSource(type,id) {
+    if(type==="read") {
+        return units[id].text;
+    }
+
+    if(type==="word") {
+        return vocabulary[id%6][0];
+    }
+
+    if(type==="grammar") {
+        return grammarText(grammarStory[id]);
+    }
+
+    if(type==="example") {
+        return examples[id].text;
+    }
+
+    if(type==="shadow") {
+        return units[id].text;
+    }
+
+    if(type==="shadowResult") {
+        return shadowResults[id].unit.text;
+    }
+
+    return "";
+}
+
+function getStoredResult(type,id) {
+    if(type==="read") return readResults[id];
+    if(type==="word") return wordResults[id];
+
+    if(type==="shadowResult") {
+        return shadowResults[id].result;
+    }
+
+    return null;
+}
+
+async function openRepair(type,id,index) {
+    if(shadowRunning || shadowStopping) {
+        await stopShadow();
+        return;
+    }
+
+    stopActivity();
+
+    const fullText = getRepairSource(type,id);
+    const tokens = displayTokens(fullText);
+
+    const target = index>=0
+        ?tokens[index].replace(
+            /^[“"]+|[“”,.!?]+$/g,""
+        )
+        :fullText;
+
+    repair = {
+        type,
+        id,
+        wordIndex:index,
+        fullText,
+        text:target
+    };
+
+    document.getElementById("repairText").textContent =
+        target;
+
+    document.getElementById("repairFeedback").textContent =
+        "";
+
+    document.getElementById("repairHeard").textContent =
+        "";
+
+    document.getElementById("repairDialog").showModal();
+}
+
+async function listenRepair() {
+    if(!repair) return;
+
+    const current = repair;
+
+    if(activeCapture) {
+        await activeCapture.stop();
+    }
+
+    if(repair!==current) return;
+
+    if(current.wordIndex===-1) {
+
+        if(current.type==="read") {
+            await playReadingUnit(units[current.id]);
+            return;
+        }
+
+        if(current.type==="shadowResult") {
+            await playAudio(
+                shadowResults[current.id].unit.file
+            );
+            return;
+        }
+
+        if(current.type==="shadow") {
+            await playAudio(units[current.id].file);
+            return;
+        }
+    }
+
+    await speakText(current.text,.8);
+}
+
+async function speakRepair() {
+    if(!repair) return;
+
+    stopActivity();
+
+    const current = repair;
+    const token = generation;
+
+    const feedback =
+        document.getElementById("repairFeedback");
+
+    feedback.className = "feedback";
+    feedback.textContent = "Get ready!";
+
+    const result = await captureSpeech(
+        current.text,
+
+        heard=>{
+            if(repair===current && token===generation) {
+                document.getElementById(
+                    "repairHeard"
+                ).textContent = "Listening: "+heard;
+            }
+        },
+
+        ()=>{
+            if(repair===current && token===generation) {
+                feedback.textContent = "🎤 Speak now!";
+            }
+        }
+    );
+
+    if(repair!==current || token!==generation) return;
+
+    const evaluated = evaluate(current.text,result);
+
+    feedback.className =
+        "feedback "+
+        (evaluated.perfect?"perfect":"try-again");
+
+    feedback.textContent = evaluated.perfect
+        ?"🌟 Perfect!"
+        :"Try again!";
+
+    document.getElementById("repairHeard").textContent =
+        evaluated.heard
+            ?"I heard: "+evaluated.heard
+            :"음성이 인식되지 않았어요.";
+
+    const tokens = displayTokens(current.text);
+
+    let offset = 0;
+
+    document.getElementById("repairText").innerHTML =
+        tokens.map(word=>{
+            const length = tokenize(word).length;
+
+            const states = evaluated.states.slice(
+                offset,offset+length
+            );
+
+            offset += length;
+
+            const cls = states.includes("wrong")
+                ?"wrong"
+                :states.includes("pending")
+                    ?"pending"
+                    :"correct";
+
+            return `<span class="${cls}">${esc(word)}</span>`;
+        }).join(" ");
+
+    updateRepairResult(current,evaluated);
+}
+
+function updateRepairResult(item,evaluated) {
+    if(evaluated.empty) return;
+
+    let stored = getStoredResult(item.type,item.id);
+
+    if(item.wordIndex===-1) {
+
+        if(item.type==="read") {
+            readResults[item.id]=evaluated;
+        }
+
+        if(item.type==="word") {
+            wordResults[item.id]=evaluated;
+        }
+
+        if(item.type==="shadowResult") {
+            shadowResults[item.id].result=evaluated;
+        }
+
+        return;
+    }
+
+    if(!stored) return;
+
+    const tokens = displayTokens(item.fullText);
+
+    let offset = 0;
+
+    for(let i=0;i<item.wordIndex;i++) {
+        offset += tokenize(tokens[i]).length;
+    }
+
+    const length =
+        tokenize(tokens[item.wordIndex]).length;
+
+    for(let i=0;i<length;i++) {
+        stored.states[offset+i] =
+            evaluated.states[i]||"wrong";
+    }
+
+    const correct = stored.states.filter(
+        s=>s==="correct"
+    ).length;
+
+    const wrong = stored.states.filter(
+        s=>s==="wrong"
+    ).length;
+
+    stored.perfect = stored.states.every(
+        s=>s==="correct"
+    );
+
+    stored.empty = correct+wrong===0;
+    stored.partial = stored.states.includes("pending");
+
+    stored.score = correct+wrong
+        ?Math.round(correct/(correct+wrong)*100)
+        :0;
+}
+
+function closeRepair() {
+    stopActivity();
+
+    repair = null;
+
+    document.getElementById("repairDialog").close();
+
+    render();
+}
+
+/* =====================================
+   15. 교사용 대본 설정
+===================================== */
+
+async function openEditor() {
+    if(shadowRunning || shadowStopping) {
+        await stopShadow();
+    }
+
+    stopActivity();
+
+    document.getElementById("editorText").value =
+        ["cover",...Array.from(
+            {length:12},(_,i)=>String(i+1)
+        )].map(key=>
+            key+" | "+texts[key]
+        ).join("\n");
+
+    document.getElementById("editorDialog").showModal();
+}
+
+function saveEditor() {
+    const input =
+        document.getElementById("editorText").value;
+
+    const updated = {...texts};
+
+    input.split("\n").forEach(line=>{
+        const divider = line.indexOf("|");
+
+        if(divider<0) return;
+
+        const key = line.slice(0,divider).trim();
+        const value = line.slice(divider+1).trim();
+
+        if(key in DEFAULT_TEXT && value) {
+            updated[key]=value;
+        }
+    });
+
+    texts = updated;
+
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(texts)
+        );
+    } catch(e) {}
+
+    buildStory();
+
+    pageIndex = 0;
+    readIndex = 0;
+    wordIndex = 0;
+    shadowIndex = 0;
+
+    readResults = {};
+    wordResults = {};
+    shadowResults = [];
+
+    shadowFinished = false;
+    shadowPhase = "ready";
+
+    document.getElementById("editorDialog").close();
+
+    render();
+
+    if(step===2) {
+        autoPlayWord();
+    }
+}
+
+function resetEditor() {
+    document.getElementById("editorText").value =
+        ["cover",...Array.from(
+            {length:12},(_,i)=>String(i+1)
+        )].map(key=>
+            key+" | "+DEFAULT_TEXT[key]
+        ).join("\n");
+}
+
+/* =====================================
+   16. 활동 중단 및 초기 실행
+===================================== */
+
+function stopActivity() {
+    generation++;
+
+    storyRunning = false;
+    readingBusy = false;
+    readingPhase = "ready";
+
+    stopSound();
+
+    if(activeCapture) {
+        activeCapture.abort();
+    }
+}
+
+document.getElementById("repairDialog")
+    .addEventListener("cancel",event=>{
+        event.preventDefault();
+        closeRepair();
+    });
+
+document.getElementById("editorDialog")
+    .addEventListener("close",()=>{
+        if(step===1 && !readingBusy) {
+            renderReading();
+        }
+    });
+
+window.addEventListener("beforeunload",()=>{
+    stopSound();
+
+    if(activeCapture) {
+        activeCapture.abort();
+    }
+
+    if(micStream) {
+        micStream.getTracks().forEach(t=>t.stop());
+    }
+});
+
+if("speechSynthesis" in window) {
+    speechSynthesis.getVoices();
+}
+
+render();
+
+</script>
+</body>
+</html>
